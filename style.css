@@ -1,0 +1,357 @@
+
+
+/* Basic settings */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f0ff;
+    color: #333;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #7044a5;
+    color: white;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+.navbar span {
+    font-size: 14px;
+}
+
+/* Main container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.container > h1 {
+    color: #7044a5;
+}
+
+.subtitle {
+    color: #777;
+}
+
+/* Total expenses card */
+.summary-card {
+    background-color: #7044a5;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 25px 0;
+}
+
+.summary-card h3 {
+    margin-top: 0;
+}
+
+.summary-card h1 {
+    font-size: 35px;
+}
+
+/* Form card */
+.form-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.form-card h2 {
+    color: #7044a5;
+}
+
+/* Form elements */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* Add button */
+button {
+    background-color: #7044a5;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #512b80;
+}
+
+/* Transactions card */
+.transactions-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.transactions-card h2 {
+    color: #7044a5;
+}
+
+/* Mobile screen support */
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .navbar span {
+        font-size: 11px;
+    }
+}
+
+/* Individual expense item */
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px;
+    margin-top: 12px;
+
+    background-color: #f4f0ff;
+    border-radius: 10px;
+}
+
+.expense-item p {
+    margin-bottom: 0;
+    font-size: 13px;
+    color: #777;
+}
+
+.expense-item strong {
+    overflow-wrap: anywhere;
+}
+
+/* Delete button */
+
+.delete-button {
+    background-color: #e74c3c;
+    padding: 9px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.delete-button:hover {
+    background-color: #c0392b;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 600px) {
+    .expense-item {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* SEARCH AND FILTER SECTION */
+
+.filter-section {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    width: 100%;
+}
+
+/* SEARCH INPUT */
+
+.filter-section input {
+    flex: 1;
+    padding: 13px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background-color: #ffffff;
+    transition: 0.3s;
+}
+
+/* SEARCH FOCUS EFFECT */
+
+.filter-section input:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 6px rgba(108, 99, 255, 0.2);
+}
+
+/* CATEGORY DROPDOWN */
+
+.filter-section select {
+    width: 200px;
+    padding: 13px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-section select:focus {
+    border-color: #6c63ff;
+}
+
+/* EXPENSE ITEM DESIGN */
+
+.expense-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.expense-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* EXPENSE NAME */
+
+.expense-item strong {
+    color: #333333;
+    font-size: 16px;
+}
+
+.expense-item p {
+    color: #777777;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* EDIT BUTTON */
+
+.edit-button {
+    background-color: #6c63ff;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-button:hover {
+    background-color: #5148d8;
+}
+
+/* DELETE BUTTON */
+
+.delete-button {
+    background-color: #ff5b5b;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-button:hover {
+    background-color: #e53935;
+}
+
+/* EMPTY MESSAGE */
+
+#empty-message {
+    text-align: center;
+    color: #888888;
+    padding: 20px;
+    font-size: 15px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .filter-section {
+        flex-direction: column;
+    }
+
+    .filter-section select {
+        width: 100%;
+    }
+
+    .expense-item {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* Monthly Expense Summary */
+
+.monthly-summary {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.monthly-summary h2 {
+    color: #7047a3;
+    margin-bottom: 20px;
+}
+
+.month-card {
+    background: #f3efff;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+}
+
+.month-card h3 {
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.month-card p {
+    color: #7047a3;
+    font-size: 24px;
+    font-weight: bold;
+}
