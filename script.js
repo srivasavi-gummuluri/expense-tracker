@@ -7,6 +7,44 @@
 
 const API_URL = "";
 
+// Save expenses in each person's own browser
+async function fetch(url, options = {}) {
+    const method = options.method || "GET";
+    const data = options.body ? JSON.parse(options.body) : {};
+    const id = Number(url.split("/").pop());
+    let list = JSON.parse(localStorage.getItem("myExpenses") || "[]");
+    let result = { message: "Done!" };
+    const now = new Date();
+    const today = new Date(now - now.getTimezoneOffset() * 60000)
+        .toISOString().slice(0, 10);
+
+    if (url.endsWith("/monthly-summary")) {
+        const totals = {};
+        list.forEach(function (e) {
+            const month = e.date.slice(0, 7);
+            totals[month] = (totals[month] || 0) + Number(e.amount);
+        });
+        result = Object.keys(totals).sort().reverse().map(function (month) {
+            return { month: month, total_amount: totals[month] };
+        });
+    } else if (method === "GET") {
+        result = list;
+    } else {
+        if (method === "POST") {
+            list.unshift({ ...data, id: Date.now(), date: data.date || today });
+            result.message = "Expense saved successfully!";
+        } else if (method === "PUT") {
+            list = list.map(e => e.id === id ? { ...e, ...data } : e);
+            result.message = "Expense updated successfully!";
+        } else if (method === "DELETE") {
+            list = list.filter(e => e.id !== id);
+            result.message = "Expense deleted successfully!";
+        }
+        localStorage.setItem("myExpenses", JSON.stringify(list));
+    }
+
+    return { ok: true, json: async () => result };
+}
 
 // ==========================================
 // STEP 2: GET HTML ELEMENTS
