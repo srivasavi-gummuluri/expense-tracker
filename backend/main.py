@@ -28,9 +28,26 @@ class Expense(BaseModel):
     date: Date | None = None
 
 # Home API
+# Show the Expense Tracker page
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+PROJECT_FOLDER = Path(__file__).resolve().parent.parent
+
+
 @app.get("/")
 def home():
-    return {"message": "Welcome to Expense Tracker!"}
+    return FileResponse(PROJECT_FOLDER / "index.html")
+
+
+@app.get("/script.js")
+def script_file():
+    return FileResponse(PROJECT_FOLDER / "script.js")
+
+
+@app.get("/style.css")
+def style_file():
+    return FileResponse(PROJECT_FOLDER / "style.css")
 
 
 # Add a new expense
