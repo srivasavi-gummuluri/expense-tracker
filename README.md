@@ -1,4 +1,4 @@
-# 💸 Expense Tracker
+#  Expense Tracker
 
 A simple web app to record your expenses, find them quickly and see how much you spend each month.
 
@@ -6,11 +6,11 @@ A simple web app to record your expenses, find them quickly and see how much you
 
 > The app runs on a free server, so the first visit may take a minute to load.
 
-## 📌 About
+##  About
 
 It is easy to lose track of small daily spending. This app keeps your expenses in one place and totals them by month. It was built as a first full-stack learning project.
 
-## ✨ Features
+##  Features
 
 | Feature | What it does |
 | --- | --- |
@@ -23,7 +23,7 @@ It is easy to lose track of small daily spending. This app keeps your expenses i
 | Monthly summary | See spending for each month in ₹ |
 | Private lists | Each browser keeps its own expenses |
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Part | Technology |
 | --- | --- |
@@ -33,7 +33,7 @@ It is easy to lose track of small daily spending. This app keeps your expenses i
 | API database | SQLite |
 | Hosting | Render |
 
-## 🏗️ Architecture
+##  Architecture
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
     B <-->|Saves and reads expenses| L[(localStorage)]
 ```
 
-## 🔄 Adding an Expense
+##  Adding an Expense
 
 ```mermaid
 flowchart TD
@@ -55,7 +55,7 @@ flowchart TD
     G --> H[Update monthly summary]
 ```
 
-## 📊 Monthly Summary
+##  Monthly Summary
 
 ```mermaid
 flowchart LR
@@ -65,7 +65,7 @@ flowchart LR
     D --> E[Show newest month first]
 ```
 
-## 🔌 Backend API
+##  Backend API
 
 The backend includes a REST API backed by SQLite. The current web page stores data in the browser and does not call this database.
 
@@ -77,7 +77,7 @@ The backend includes a REST API backed by SQLite. The current web page stores da
 | DELETE | `/expenses/{expense_id}` | Delete an expense |
 | GET | `/expenses/monthly-summary` | Monthly totals |
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 expense-tracker/
@@ -90,7 +90,7 @@ expense-tracker/
 └── requirements.txt     # Python packages
 ```
 
-## 🚀 Run Locally
+##  Run Locally
 
 You need Python 3.10 or later and Git. In Windows PowerShell:
 
@@ -106,7 +106,7 @@ fastapi dev main.py
 
 Open http://127.0.0.1:8000 for the app, or http://127.0.0.1:8000/docs for the API documentation.
 
-## ☁️ Deployment
+##  Deployment
 
 | Setting | Value |
 | --- | --- |
@@ -114,20 +114,20 @@ Open http://127.0.0.1:8000 for the app, or http://127.0.0.1:8000/docs for the AP
 | Build command | `pip install -r requirements.txt` |
 | Start command | `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT` |
 
-## ⚠️ Limitations
+##  Limitations
 
 - Expenses do not sync between devices or browsers
 - Clearing browser data deletes your expenses
 - The backend API has no login, so don't send private data to it
 
-## 📚 What I Learned
+##  What I Learned
 
 - Building and testing API endpoints with FastAPI
 - Fixing a problem caused by old servers still running
 - Using Git and GitHub
 - Deploying a web app online
 
-## 🔮 Future Improvements
+##  Future Improvements
 
 - User login and a cloud database
 - Spending charts
